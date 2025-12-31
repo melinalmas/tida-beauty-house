@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium beauty and cosmetic products. Shop our curated collection of skincare, makeup, and wellness essentials for radiant, healthy skin.">
+    <meta name="keywords" content="beauty products, cosmetics, skincare, makeup, natural beauty, wellness">
+    <meta name="author" content="Tida Beauty">
+    <meta property="og:title" content="Tida Beauty - Premium Beauty & Cosmetics">
+    <meta property="og:description" content="Elevate your beauty routine with our curated collection of premium skincare and cosmetics.">
+    <meta property="og:type" content="website">
+    <title>تیدا بیوتی | فروشگاه محصولات آرایشی و بهداشتی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav id="navbar">
+        <div class="container">
+            <a href="#home" class="logo">تیدا بیوتی</a>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="#featured">محصولات ویژه</a></li>
+                <li><a href="#bestsellers">پرفروش‌ها</a></li>
+                <li><a href="#gallery">گالری</a></li>
+                <li><a href="#testimonials">نظرات</a></li>
+                <li><a href="#contact">تماس</a></li>
+                <li><a href="#newsletter">خبرنامه</a></li>
+                
+                <li>
+                    <div class="cart-icon" aria-label="سبد خرید" style="cursor: pointer; position: relative; display: flex; align-items: center;">
+                        <span style="font-size: 24px;">🛒</span>
+                        
+                        <span class="cart-count" style="
+                            position: absolute;
+                            top: -8px;
+                            right: -8px;
+                            background: red;
+                            color: white;
+                            border-radius: 50%;
+                            padding: 2px 6px;
+                            font-size: 12px;
+                            display: none; /* توسط JS کنترل می‌شود */
+                        ">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+<div class="hero-brand-bar">
+        <div class="brand-background-image" style="background-image: url('images/products/best/photo_2025-12-25_22-10-21.jpg');"></div>
+        
+        <div class="brand-overlay"></div>
+        <div class="brand-logo-circle">
+            <img src="images/products/best/photo_2025-12-25_21-16-33.jpg" alt="لوگوی تیدا بیوتی">
+            
+            <div class="sticker-emitter" id="stickerEmitter"></div>
+        </div>
+    </div>
+
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>زیبایی طبیعی خود را ارتقا دهید</h1>
+                    <p>مجموعه‌ای منتخب از محصولات آرایشی و مراقبت پوست با ترکیبات طبیعی برای پوستی سالم و درخشان</p>
+                    <a href="#featured" class="cta-button">خرید کنید</a>
+                </div>
+                <div class="hero-image">
+                    <img src="images/products/photo_2025-12-23_00-31-01.jpg" alt="Premium beauty products display with natural cosmetics and skincare">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>درباره تیدا بیوتی</h2>
+                <p>مسیر شما به سوی پوستی درخشان از اینجا آغاز می‌شود</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/photo_2025-12-25_23-41-02.jpg" alt="Tida Beauty store with premium beauty products">
+                </div>
+                <div class="about-text">
+                    <h3>زیبایی طبیعی، در سطحی بالاتر</h3>
+                    <p>در تیدا بیوتی باور داریم که زیبایی واقعی از درون آغاز می‌شود و با استفاده از بهترین ترکیبات طبیعی کامل می‌شود. مجموعه ما شامل محصولات مراقبت پوست و آرایشی باکیفیت است که سلامت پوست شما را حفظ می‌کند</p>
+                    <p>ما فقط از مواد اولیه باکیفیت و استاندارد از سراسر دنیا استفاده می‌کنیم تا هر محصول از نظر خلوص، اثربخشی و پایداری در بالاترین سطح باشد</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🌿</div>
+                            <div>
+                                <h4>کاملاً طبیعی</h4>
+                                <p>ترکیبات خالص</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <div>
+                                <h4>کیفیت ممتاز</h4>
+                                <p>فرمولاسیون لوکس</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💚</div>
+                            <div>
+                                <h4>دوستدار محیط زیست</h4>
+                                <p>پایدار و سبز</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⭐</div>
+                            <div>
+                                <h4>تأیید شده توسط متخصص</h4>
+                                <p>مورد تأیید متخصصین پوست</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<section id="featured">
+    <div class="container">
+        <div class="section-header">
+            <h2>محصولات ویژه</h2>
+            <p>انتخابی خاص برای روتین زیبایی شما</p>
+        </div>
+
+<div class="products-grid">
+
+    <a href="product-serum.html" class="product-card">
+        <div class="product-image product-slider">
+            <div class="product-track">
+                <img src="images/products/serum/photo_2025-12-24_14-41-37.jpg" alt="سرم ویتامین C">
+                <img src="images/products/serum/photo_2025-12-24_14-41-44.jpg" alt="سرم ویتامین C">
+                <img src="images/products/serum/photo_2025-12-24_14-41-47.jpg" alt="سرم ویتامین C">
+            </div>
+            <div class="slider-dots"></div>
+            <span class="product-badge">جدید</span>
+        </div>
+
+        <div class="product-info">
+            <h3>سرم روشن‌کننده</h3>
+            <p>حاوی ویتامین C برای درخشندگی پوست</p>
+            <div class="product-price">
+                <span class="price">530,000 تومان</span>
+                <button class="add-cart">افزودن به سبد</button>
+            </div>
+        </div>
+    </a>
+
+    <a href="product-cream.html" class="product-card">
+        <div class="product-image product-slider">
+            <div class="product-track">
+                <img src="images/products/cream/photo_2025-12-24_14-52-00.jpg">
+                <img src="images/products/cream/photo_2025-12-24_14-51-44.jpg">
+                <img src="images/products/cream/photo_2025-12-24_14-51-44.jpg">
+            </div>
+            <div class="slider-dots"></div>
+        </div>
+
+        <div class="product-info">
+            <h3>کرم آبرسان</h3>
+            <p>آبرسانی ۲۴ ساعته با هیالورونیک اسید</p>
+            <div class="product-price">
+                <span class="price">300,000 تومان</span>
+                <button class="add-cart">افزودن به سبد</button>
+            </div>
+        </div>
+    </a>
+
+    <a href="product-oil.html" class="product-card">
+        <div class="product-image product-slider">
+            <div class="product-track">
+                <img src="images/products/oil/photo_2025-12-24_14-42-10.jpg">
+                <img src="images/products/oil/photo_2025-12-24_14-43-03.jpg">
+                <img src="images/products/oil/photo_2025-12-24_14-43-06.jpg">
+            </div>
+            <div class="slider-dots"></div>
+            <span class="product-badge">محبوب</span>
+        </div>
+
+        <div class="product-info">
+            <h3>روغن پاک‌کننده</h3>
+            <p>پاک‌کننده ملایم آرایش با عصاره‌های گیاهی</p>
+            <div class="product-price">
+                <span class="price">450,000 تومان</span>
+                <button class="add-cart">افزودن به سبد</button>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+<section id="bestsellers" style="background: var(--light);">
+    <div class="container">
+        <div class="section-header">
+            <h2>پرفروش‌ ترین محصولات</h2>
+            <p>محبوب‌ترین انتخاب‌ها از نگاه مشتریان ما</p>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div class="product-image product-slider">
+                    <div class="product-track">
+                        <img src="images/products/best/cream/photo_2025-12-22_23-38-53.jpg" alt="سرم ویتامین C">
+                        <img src="images/products/best/cream/photo_2025-12-22_23-38-58.jpg" alt="سرم ویتامین C">
+                        <img src="images/products/best/cream/photo_2025-12-22_23-39-03.jpg" alt="سرم ویتامین C">
+                    </div>
+                    <div class="slider-dots"></div>
+                    <span class="product-badge">پرفروش‌</span>
+                </div>
+
+                <div class="product-info">
+                    <h3>بی بی کرم</h3>
+                    <p> بی بی کرم ضمن داشتن عملکرد چند گانه در راستای مراقبت از پوست و تقویت آن، می تواند به عنوان یک کرم آرایشی، جهت پوشاندن لک و تیرگی های صورت نیز مورد استفاده قرار گیرد🧴🎀</p>
+                    <div class="product-price">
+                        <span class="price">550,000 تومان</span>
+                        <button class="add-cart">افزودن به سبد</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image product-slider">
+                    <div class="product-track">
+                        <img src="images/products/eye/photo_2025-12-25_01-17-43.jpg">
+                        <img src="images/products/eye/photo_2025-12-25_01-17-33.jpg">
+                        <img src="images/products/eye/photo_2025-12-25_01-17-47.jpg">
+                    </div>
+                    <div class="slider-dots"></div>
+                    <span class="product-badge">پرفروش‌</span>
+                </div>
+
+                <div class="product-info">
+                    <h3>لوسیون مارشمالو</h3>
+                    <p>اگر پوستت بعد حموم خشک میشه 
+و مثله پوست مرغی دون دون میشه😟
+این لوسیون را از دست نده🎈
+🧖‍♀️میـدونیـد اینکـہ همیشـہ بوی خوش بـدی 
+ چقـدرررر رو اعتماد بنـفـست تاثیر داره؟ 
+و روحیـہ تو را شاد میکنه🍒 
+وقتے پخشش میکنی نرمی و لطافتش
+روی پوستت  میمونه، یـه رایحه خنک
+ و ادکلنی ای میـده و این لوسیون بـدن
+ مخصوص توعه🧴🎀</p>
+                    <div class="product-price">
+                        <span class="price">180,000 تومان</span>
+                        <button class="add-cart">افزودن به سبد</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image product-slider">
+                    <div class="product-track">
+                        <img src="images/products/eye/photo_2025-12-25_01-16-49.jpg">
+                        <img src="images/products/eye/photo_2025-12-25_01-17-11.jpg">
+                        <img src="images/products/eye/photo_2025-12-25_01-17-15.jpg">
+                    </div>
+                    <div class="slider-dots"></div>
+                    <span class="product-badge">پرفروش</span>
+                </div>
+
+                <div class="product-info">
+                    <h3>‌خط چشم ماژیکی بِل Bell</h3>
+                    <p> دارای قلم ماژیکی 
+ بدون ریزش اطراف چشم
+ ضد حساسیت
+ ماندگاری بالا
+ شستشوی راحت و آسان
+ رنگ مشکی فوق العاده
+ ضد آب
+ ساخت آلمان
+🍓 تاریخ انقضا : 2027 (2 سال دیگر)🤩</p>
+                    <div class="product-price">
+                        <span class="price">260,000 تومان</span>
+                        <button class="add-cart">افزودن به سبد</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2>گالری محصولات</h2>
+                    <p>مجموعه زیبای ما را مشاهده کنید</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-27.jpg" alt="محصولات مراقبت پوست">
+                        <div class="gallery-overlay">
+                            <h4>مجموعه مراقبت و استایل مو</h4>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-05.jpg" alt="محصولات طبیعی زیبایی">
+                        <div class="gallery-overlay">
+                            <h4>محصولات طبیعی</h4>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-10.jpg" alt="محصولات آرایشی لوکس">
+                        <div class="gallery-overlay">
+                            <h4>آرایشی لوکس</h4>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-13.jpg" alt="روتین روزانه زیبایی">
+                        <div class="gallery-overlay">
+                            <h4>روتین روزانه</h4>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-17.jpg" alt="محصولات لوکس مراقبت پوست">
+                        <div class="gallery-overlay">
+                            <h4>مراقبت پوست لوکس</h4>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/products/photo_2025-12-23_00-10-24.jpg" alt="ملزومات زیبایی">
+                        <div class="gallery-overlay">
+                            <h4>ملزومات خوش بویی</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>نظر مشتریان</h2>
+                <p>تجربه واقعی خریداران ما</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial">
+                        <p class="testimonial-text">
+                            «سرم روشن‌کننده فوق‌العاده‌ست! پوستم خیلی شفاف‌تر شده و اصلاً احساس سنگینی نداره. یکی از بهترین خریدهام بوده»
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="images/products/serum/photo_2025-12-24_14-41-44.jpg" alt="مشتری راضی" class="author-image">
+                            <div class="author-info">
+                                <h4>سارا احمدی</h4>
+                                <p>خریدار تأییدشده</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p class="testimonial-text">
+                            «کرم آبرسان واقعاً معجزه می‌کنه! پوستم کل روز مرطوبه و ظاهر خیلی شیکی هم داره. شدیداً پیشنهاد می‌کنم»
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="images/products/cream/photo_2025-12-24_14-51-55.jpg" alt="مشتری راضی" class="author-image">
+                            <div class="author-info">
+                                <h4>الهام رضایی</h4>
+                                <p>خریدار تأییدشده</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="testimonial">
+                        <p class="testimonial-text">
+                            بی بی کرم دور چشم واقعاً تاثیر داشت، تیرگی‌هام کمتر شده و چشم‌هام شاداب‌تر به نظر میاد. ممنون از تیدا بیوتی»
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="images/products/best/cream/photo_2025-12-22_23-39-03.jpg" alt="مشتری راضی" class="author-image">
+                            <div class="author-info">
+                                <h4>مریم کریمی</h4>
+                                <p>خریدار تأییدشده</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>تماس با ما</h2>
+                <p>خوشحال می‌شویم با شما در ارتباط باشیم</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>اطلاعات تماس</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>آدرس</h4>
+                            <p>شعبه اصلی خيابان پروين کوچه‌ شماره ۹ ساختمان تخت جمشید طبقه‌ پنجم.</p>
+                            <p>شعبه دوم اصفهان ، بهارستان ، حدفاصل چهار راه آزادی و فلکه ولیعصر ، پشت ایستگاه اتوبوس اول.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>تلفن</h4>
+                            <p>۰۳۱۳۶۸۳۰۷۹۱<br>شنبه تا پنجشنبه: ۹ تا ۱۸</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>ایمیل</h4>
+                            <p>dr.melina.almasi@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">نام</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ایمیل</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">موضوع</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">پیام</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">ارسال پیام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <div class="section-header">
+                <h2>عضویت در خبرنامه</h2>
+                <p>دریافت تخفیف‌ها، نکات زیبایی و محصولات جدید</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" class="newsletter-input" placeholder="ایمیل خود را وارد کنید" required aria-label="ایمیل برای عضویت در خبرنامه">
+                <button type="submit" class="newsletter-button">عضویت</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>درباره تیدا بیوتی</h3>
+                    <p>ما مجموعه‌ای از محصولات آرایشی و مراقبت پوست با ترکیبات طبیعی را برای زیبایی و سلامت پوست شما فراهم کرده‌ایم.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>دسترسی سریع</h3>
+                    <a href="#home">خانه</a>
+                    <a href="#about">درباره ما</a>
+                    <a href="#featured">فروشگاه</a>
+                    <a href="#bestsellers">پرفروش‌ها</a>
+                    <a href="#testimonials">نظرات</a>
+                    <a href="#contact">تماس با ما</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>پشتیبانی مشتریان</h3>
+                    <a href="#contact">تماس با ما</a>
+                    <a href="#">اطلاعات ارسال</a>
+                    <a href="#">بازگشت کالا</a>
+                    <a href="#">سؤالات متداول</a>
+                    <a href="#">حریم خصوصی</a>
+                    <a href="#">قوانین و مقررات</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>ما را دنبال کنید</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="فیسبوک">A</a>
+                        <a href="#" aria-label="اینستاگرام">D</a>
+                        <a href="#" aria-label="توییتر">I</a>
+                        <a href="#" aria-label="پینترست">T</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© ۲۰۲۴ تیدا بیوتی | تمامی حقوق محفوظ است</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>سبد خرید</h3>
+            <button class="close-cart" aria-label="بستن سبد">×</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>مجموع:</span>
+                <span>۰ تومان</span>
+            </div>
+            <button class="checkout-button">ثبت سفارش</button>
+        </div>
+    </div>
+
+<div class="cart-overlay"></div>
+
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>سبد خرید</h3>
+            <button class="close-cart" style="font-size: 24px;">&times;</button>
+        </div>
+
+        <div class="cart-items">
+            </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>جمع کل:</span>
+                <span>0 تومان</span>
+            </div>
+            <button class="checkout-button">تکمیل خرید</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

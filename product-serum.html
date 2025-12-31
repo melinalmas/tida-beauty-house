@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سرم روشن‌کننده ویتامین C | تیدا بیوتی</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* =========================================
+           1. استایل‌های اصلی
+           ========================================= */
+        body { font-family: Tahoma, sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* استایل‌های سبد خرید */
+        .cart-modal { position: fixed; top: 0; right: -100%; width: 400px; height: 100vh; background: #fff; z-index: 2000; transition: 0.3s; box-shadow: -5px 0 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .cart-modal.active { right: 0; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .cart-overlay.active { display: block; }
+        .cart-header { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-footer { padding: 20px; border-top: 1px solid #eee; background: #f9f9f9; }
+        .cart-item { display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; align-items: center; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+        .cart-item-info h4 { margin: 0 0 5px 0; font-size: 14px; }
+        .checkout-button { width: 100%; padding: 15px; background: #d4a574; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .checkout-button:hover { background: #333; }
+
+        /* نوار چسبان موبایل */
+        .sticky-mobile-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; padding: 15px 20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; z-index: 900; transform: translateY(100%); transition: 0.3s; }
+        .sticky-mobile-bar.visible { transform: translateY(0); }
+
+        /* استایل‌های زیباسازی */
+        .feature-highlight-section { background: linear-gradient(135deg, #fffbf2 0%, #ffffff 100%); padding: 50px 30px; margin: 50px 0; border-radius: 20px; text-align: center; border: 1px solid #f0e6d2; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-top: 30px; }
+        .feature-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(212, 165, 116, 0.1); transition: transform 0.3s ease; }
+        .feature-box:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 35px; margin-bottom: 15px; display: block; }
+        .feature-title { font-weight: bold; margin-bottom: 10px; color: #333; font-size: 16px; }
+        .feature-text { font-size: 13px; color: #666; line-height: 1.6; }
+
+        .product-tabs-section { margin-top: 50px; background: #fff; border-radius: 15px; }
+        .tab-nav { display: flex; gap: 30px; border-bottom: 1px solid #eee; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; }
+        .tab-btn { background: none; border: none; font-size: 16px; color: #888; cursor: pointer; padding: 10px 0; position: relative; white-space: nowrap; transition: 0.3s; font-family: inherit; }
+        .tab-btn.active { color: #000; font-weight: bold; }
+        .tab-btn.active::after { content: ''; position: absolute; bottom: -11px; left: 0; width: 100%; height: 3px; background: #d4a574; }
+        .tab-content-item { display: none; animation: fadeIn 0.6s ease; }
+        .tab-content-item.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sensory-grid { background: #f9f9f9; padding: 25px; border-radius: 15px; border: 1px solid #eee; margin-top: 15px; }
+        .sensory-row { display: flex; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 15px; }
+        .sensory-label { width: 100px; font-weight: bold; font-size: 14px; }
+        .sensory-bar-container { flex: 1; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; min-width: 150px; }
+        .sensory-bar-fill { height: 100%; background: #d4a574; border-radius: 10px; }
+        .sensory-desc { width: 120px; text-align: left; font-size: 13px; color: #666; }
+
+        .timeline-steps { display: flex; justify-content: space-between; margin-top: 30px; position: relative; gap: 20px; flex-wrap: wrap; text-align: center; }
+        .timeline-step { flex: 1; min-width: 140px; }
+        .step-circle { width: 45px; height: 45px; background: #fff; border: 2px solid #d4a574; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; color: #d4a574; font-size: 18px; }
+        .timeline-step h4 { margin-bottom: 8px; font-size: 15px; font-weight: bold; }
+        .timeline-step p { font-size: 13px; color: #666; line-height: 1.6; }
+
+        .review-summary { display: flex; gap: 40px; background: #f8f8f8; padding: 30px; border-radius: 15px; margin-bottom: 30px; align-items: center; flex-wrap: wrap; }
+        .big-score { font-size: 48px; font-weight: bold; color: #333; line-height: 1; }
+        .review-card { border: 1px solid #eee; padding: 20px; border-radius: 15px; margin-bottom: 15px; transition: 0.3s; background: white; }
+        .review-card:hover { border-color: #d4a574; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; font-size: 14px; }
+        .reviewer-name { color: #333; }
+        .review-date { font-size: 12px; color: #999; display: block; margin-top: 10px; }
+
+        .similar-section { margin-top: 60px; padding-top: 30px; border-top: 1px solid #eee; }
+        .similar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 25px; }
+        .similar-card { background: white; border: 1px solid #eee; border-radius: 15px; padding: 20px; text-align: center; transition: 0.3s; }
+        .similar-card:hover { border-color: #d4a574; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .similar-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .similar-title { font-size: 16px; margin-bottom: 5px; color: #333; }
+        .similar-price { font-weight: bold; color: #333; display: block; margin-bottom: 15px; }
+        .btn-small { background: #333; color: white; border: none; padding: 8px 20px; border-radius: 50px; cursor: pointer; font-size: 13px; transition: 0.3s; width: 100%; }
+        .btn-small:hover { background: #d4a574; }
+
+        /* استایل‌های بخش خدمات */
+        .services-section { margin-top: 60px; margin-bottom: 40px; background: #fafafa; padding: 40px; border-radius: 20px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .service-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #eee; transition: 0.3s; position: relative; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: #d4a574; }
+        .service-img-box { height: 200px; overflow: hidden; position: relative; }
+        .service-static-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .service-card:hover .service-static-img { transform: scale(1.1); }
+        
+        .service-track { display: flex; height: 100%; transition: transform 0.4s ease-in-out; direction: ltr; }
+        .service-track img { min-width: 100%; height: 100%; object-fit: cover; }
+        
+        .service-dots { position: absolute; bottom: 10px; left: 0; width: 100%; display: flex; justify-content: center; gap: 5px; z-index: 20; }
+        .service-dots span { width: 8px; height: 8px; background: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; transition: 0.3s; }
+        .service-dots span.active { background: #fff; transform: scale(1.2); }
+
+        .service-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; z-index: 10; pointer-events: none; }
+        .service-card:hover .service-overlay { opacity: 1; pointer-events: auto; }
+        .book-btn { background: #fff; color: #333; padding: 10px 25px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transform: translateY(20px); transition: 0.3s; }
+        .service-card:hover .book-btn { transform: translateY(0); }
+        
+        /* جلوگیری از دزدیده شدن کلیک توسط overlay */
+        .service-img-box:hover .service-overlay { pointer-events: auto; }
+        .service-dots:hover ~ .service-overlay { pointer-events: none; }
+
+        .service-content { padding: 20px; }
+        .service-content h3 { margin: 0 0 10px 0; font-size: 18px; }
+        .service-content p { font-size: 13px; color: #666; margin-bottom: 15px; }
+        .service-footer { border-top: 1px solid #f5f5f5; padding-top: 15px; display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; color: #555; }
+        .service-price { color: #d4a574; }
+
+        /* =========================================
+           5. استایل‌های مودال رزرو وقت
+           ========================================= */
+        .booking-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 25px;
+            z-index: 2100;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .booking-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .booking-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2099;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            backdrop-filter: blur(3px);
+        }
+        .booking-overlay.active { opacity: 1; visibility: visible; }
+        
+        .booking-header h3 { margin: 0; color: #333; }
+        .booking-service-name { color: #d4a574; font-weight: bold; margin: 5px 0 20px; font-size: 14px; }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .time-slot {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 13px;
+            color: #555;
+        }
+        .time-slot:hover { border-color: #d4a574; background: #fffbf2; }
+        .time-slot.selected {
+            background: #d4a574;
+            color: white;
+            border-color: #d4a574;
+        }
+        
+        .booking-actions { display: flex; gap: 10px; }
+        .btn-confirm { flex: 1; background: #333; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-confirm:hover { background: #000; }
+        .btn-confirm:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-cancel { flex: 1; background: #f5f5f5; color: #666; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .review-summary { flex-direction: column; text-align: center; }
+            .review-summary > div { border: none !important; padding: 0 !important; }
+            .services-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">تیدا بیوتی</a>
+            <div class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="index.html#featured">محصولات</a></li>
+                <li><a href="index.html#about">درباره ما</a></li>
+                <li>
+                    <div class="cart-icon" style="cursor: pointer; position: relative;">
+                        🛒 <span class="cart-count" style="position: absolute; top: -8px; right: -8px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; display: none;">0</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="product-page-container">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">خانه</a> / 
+                <a href="index.html#featured">محصولات پوستی</a> / 
+                <span>سرم روشن‌کننده ویتامین C</span>
+            </div>
+
+            <div class="product-detail-wrapper product-card">
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="images/products/serum/photo_2025-12-24_14-41-37.jpg" alt="سرم روشن کننده" id="mainImg" class="main-product-img">
+                    </div>
+                    <div class="thumbnail-list">
+                        <img src="images/products/serum/photo_2025-12-24_14-41-37.jpg" class="thumbnail active" onclick="changeImage(this)">
+                        <img src="images/products/serum/photo_2025-12-24_14-41-44.jpg" class="thumbnail" onclick="changeImage(this)">
+                        <img src="images/products/serum/photo_2025-12-24_14-41-47.jpg" class="thumbnail" onclick="changeImage(this)">
+                    </div>
+                </div>
+
+                <div class="product-detail-info">
+                    <div class="product-badge" style="position: static; display: inline-block; margin-bottom: 15px;">جدید</div>
+                    <h1>سرم روشن‌کننده ویتامین C</h1>
+                    <div class="detail-meta">
+                        <span class="detail-price price">530,000 تومان</span>
+                        <div class="detail-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span style="color: var(--text); margin-right: 5px;">(۴.۸ از ۵)</span>
+                        </div>
+                    </div>
+                    <p class="detail-description">
+                        یک انقلاب در روتین پوستی شما. این سرم با ۲۰٪ ویتامین C خالص و کپسوله شده، نه تنها لک‌ها را محو می‌کند، بلکه سپری نامرئی در برابر آلودگی‌های شهری می‌سازد.
+                    </p>
+                    <div class="detail-features">
+                        <div class="detail-feature-item">🌿 ۱۰۰٪ وگان</div>
+                        <div class="detail-feature-item">⚡ جذب در ۳۰ ثانیه</div>
+                        <div class="detail-feature-item">💧 بدون چربی (Oil-Free)</div>
+                        <div class="detail-feature-item">🛡️ آنتی‌اکسیدان قوی</div>
+                    </div>
+                    <div class="detail-actions" id="mainActionArea">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                            <input type="text" value="1" class="qty-input" id="qtyInput" readonly>
+                            <button class="qty-btn" onclick="updateQty(1)">+</button>
+                        </div>
+                        <button class="btn-add-large add-cart">افزودن به سبد خرید</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-highlight-section">
+                <h2 style="font-size: 26px; margin-bottom: 10px; color: #333;">چرا پوست شما عاشق این سرم می‌شود؟</h2>
+                <p style="color: #888;">فرمولاسیونی که علم و طبیعت را در هم آمیخته است</p>
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <span class="feature-icon">✨</span>
+                        <h3 class="feature-title">درخشش فوری</h3>
+                        <p class="feature-text">تکنولوژی میکرو-کپسول‌ها باعث می‌شود بلافاصله پس از استفاده، پوستی شفاف و شیشه‌ای داشته باشید.</p>
+                    </div>
+                    <div class="feature-box">
+                        <span class="feature-icon">🛡️</span>
+                        <h3 class="feature-title">سپر محافظتی</h3>
+                        <p class="feature-text">مانند یک لایه محافظ نامرئی عمل کرده و از نفوذ آلودگی‌های هوا به منافذ پوست جلوگیری می‌کند.</p>
+                    </div>
+                    <div class="feature-box">
+                        <span class="feature-icon">💧</span>
+                        <h3 class="feature-title">آبرسانی عمقی</h3>
+                        <p class="feature-text">حاوی هیالورونیک اسید که رطوبت را تا ۱۰۰۰ برابر وزن خود جذب کرده و در پوست قفل می‌کند.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-tabs-section">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="openTab(event, 'sensory')">پروفایل حسی</button>
+                    <button class="tab-btn" onclick="openTab(event, 'timeline')">زمان‌بندی اثرگذاری</button>
+                    <button class="tab-btn" onclick="openTab(event, 'usage')">نحوه مصرف</button>
+                    <button class="tab-btn" onclick="openTab(event, 'ingredients')">ترکیبات</button>
+                </div>
+                <div id="sensory" class="tab-content-item active">
+                    <h3>تجربه استفاده از محصول</h3>
+                    <p style="margin-bottom: 15px; color: #666;">حس دقیق محصول را برایتان شبیه‌سازی کرده‌ایم:</p>
+                    <div class="sensory-grid">
+                        <div class="sensory-row">
+                            <div class="sensory-label">بافت محصول</div>
+                            <div class="sensory-bar-container"><div class="sensory-bar-fill" style="width: 30%;"></div></div>
+                            <div class="sensory-desc" style="padding-right: 15px;">سبک و زودجذب</div>
+                        </div>
+                        <div class="sensory-row">
+                            <div class="sensory-label">رایحه</div>
+                            <div class="sensory-bar-container"><div class="sensory-bar-fill" style="width: 15%;"></div></div>
+                            <div class="sensory-desc" style="padding-right: 15px;">مرکبات ملایم</div>
+                        </div>
+                        <div class="sensory-row">
+                            <div class="sensory-label">پایان کار</div>
+                            <div class="sensory-bar-container"><div class="sensory-bar-fill" style="width: 60%;"></div></div>
+                            <div class="sensory-desc" style="padding-right: 15px;">درخشان طبیعی</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="timeline" class="tab-content-item">
+                    <h3>چه زمانی نتیجه می‌گیرم؟</h3>
+                    <div class="timeline-steps">
+                        <div class="timeline-step">
+                            <div class="step-circle">۱</div>
+                            <h4>روز اول</h4>
+                            <p>پوست هیدراته و شاداب می‌شود.</p>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle">۱۴</div>
+                            <h4>هفته دوم</h4>
+                            <p>کدری پوست از بین می‌رود.</p>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-circle">۳۰</div>
+                            <h4>یک ماه بعد</h4>
+                            <p>لکه‌های تیره کمرنگ شده.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="usage" class="tab-content-item">
+                    <h3>روتین پیشنهادی متخصصین</h3>
+                    <p style="line-height: 2;">۱. پاکسازی صورت<br>۲. ۳ قطره سرم<br>۳. مرطوب‌کننده و ضدآفتاب</p>
+                </div>
+                <div id="ingredients" class="tab-content-item">
+                    <h3>ترکیبات کامل</h3>
+                    <p>ویتامین C پایدار، هیالورونیک اسید، آب دیونیزه.</p>
+                </div>
+            </div>
+            
+            <div class="reviews-section" style="margin-top: 50px;">
+                <div class="section-header"><h2>نظرات خریداران</h2></div>
+                <div class="review-summary">
+                    <div style="text-align: center;">
+                        <div class="big-score">۴.۸</div>
+                        <div style="color: #ffc107;">⭐⭐⭐⭐⭐</div>
+                        <p style="font-size: 13px; color: #888; margin-top: 5px;">از ۱۲ رای</p>
+                    </div>
+                    <div style="flex: 1; border-right: 1px solid #ddd; padding-right: 30px;">
+                        <p style="font-style: italic; color: #555;">«بهترین سرمی که تا حالا داشتم. اصلاً چسبناک نیست.»</p>
+                    </div>
+                </div>
+                <div class="review-list">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="reviewer-name">سارا م.</span>
+                            <span style="color: #ffc107;">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <p>واقعاً تاثیرش رو بعد از یک هفته دیدم.</p>
+                        <span class="review-date">۲ روز پیش</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="similar-section">
+                <h2 style="text-align: center; margin-bottom: 20px;">محصولات مشابه</h2>
+                <div class="similar-grid">
+                    
+                    <div class="similar-card product-card">
+                        <a href="product-cream.html" style="text-decoration: none; color: inherit;">
+                            <img src="images/products/cream/photo_2025-12-24_14-51-55.jpg" alt="کرم آبرسان" class="similar-img">
+                            <h3 class="similar-title">کرم آبرسان</h3>
+                        </a>
+                        <span class="similar-price price">300,000 تومان</span>
+                        <button class="btn-small add-cart">افزودن به سبد</button>
+                    </div>
+
+                    <div class="similar-card product-card">
+                        <a href="product-oil.html" style="text-decoration: none; color: inherit;">
+                            <img src="images/products/oil/photo_2025-12-24_14-42-10.jpg" alt="روغن پاک کننده" class="similar-img">
+                            <h3 class="similar-title">روغن پاک‌کننده</h3>
+                        </a>
+                        <span class="similar-price price">450,000 تومان</span>
+                        <button class="btn-small add-cart">افزودن به سبد</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="services-section">
+                <div class="section-header" style="text-align: center; margin-bottom: 30px;">
+                    <h2 style="font-size: 26px; margin-bottom: 10px;">خدمات VIP پوست</h2>
+                    <p style="color: #888;">تجربه آرامش و زیبایی در کلینیک تیدا بیوتی</p>
+                </div>
+                <div class="services-grid">
+                    
+                    <div class="service-card">
+                        <div class="service-img-box">
+                            <img src="images/products/Masage/photo_2025-12-24_16-54-26.jpg" alt="فیشیال" class="service-static-img">
+                            <div class="service-overlay">
+                                <button class="book-btn">رزرو وقت</button>
+                            </div>
+                        </div>
+                        <div class="service-content">
+                            <h3>فیشیال تخصصی</h3>
+                            <p>پاکسازی عمیق پوست🥰</p>
+                            <p>فیشیال صورت یک روش چند مرحله‌ای مراقبت از پوست است که شامل پاکسازی عمیق، لایه‌برداری، استخراج جوش‌های سرسیاه، ماساژ و آبرسانی با استفاده از محصولات تخصصی برای بهبود سلامت، شفافیت و جوانی پوست می‌شود، که هم برای رفع مشکلات پوستی و هم به عنوان روتین آرامش‌بخش در سالن‌های زیبایی و کلینیک‌ها انجام می‌شود و برای انواع پوست‌ها مناسب است🤞😉😁</p>
+                            <div class="service-footer">
+                                <span>⏱ ۶۰ دقیقه</span>
+                                <span class="service-price">۸۵۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-img-box service-slider">
+                            <div class="service-track">
+                                <img src="images/products/Masage/photo_2025-12-24_16-33-57.jpg">
+                                <img src="images/products/Masage/photo_2025-12-24_16-33-51.jpg">
+                                <img src="images/products/Masage/photo_2025-12-24_16-34-06.jpg">
+                                <img src="images/products/Masage/photo_2025-12-24_16-34-01.jpg">
+                            </div>
+                            <div class="slider-dots service-dots"></div>
+                            <div class="service-overlay">
+                                <button class="book-btn">رزرو وقت</button>
+                            </div>
+                        </div>
+                        <div class="service-content">
+                            <h3>ماساژ لیفتینگ</h3>
+                            <p>فرم‌دهی صورت با تکنیک‌های ژاپنی + ارائه دهنده ی انواع ماساژ ،درمان انواع گرفتگی 
+اسپاسم عضلانی ،درمان آرتروز گردن ،دیسک و سیاتیک و پاکسازی و جوان سازی پوست زیر نظر پزشک مجرب با مشاوره رایگان💆‍♀️💆‍♂️</p>
+                            <div class="service-footer">
+                                <span>⏱ ۴۵ دقیقه</span>
+                                <span class="service-price">۶۰۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-img-box service-slider">
+                            <div class="service-track">
+                                <img src="images/products/musk/photo_2025-12-24_15-46-47.jpg" alt="ماسک طلا 1">
+                                <img src="images/products/musk/photo_2025-12-24_15-52-38.jpg" alt="ماسک طلا 2">
+                                <img src="images/products/musk/photo_2025-12-24_15-52-57.jpg" alt="ماسک طلا 3">
+                                <img src="images/products/musk/photo_2025-12-24_16-31-49.jpg" alt="ماسک طلا 4">
+                            </div>
+                            <div class="slider-dots service-dots"></div>
+                            <div class="service-overlay">
+                                <button class="book-btn">رزرو وقت</button>
+                            </div>
+                        </div>
+                        <div class="service-content">
+                            <h3>ماسک درمانی طلا</h3>
+                            <p>روشن‌کننده فوری برای مهمانی‌ها، آبرسان و مرطوب کننده عمیق پوست + آبرسان و مرطوب کننده عمیق پوست
+نرم و لطیف کننده پوست🌿
+مخصوص انواع پوست🥰
+رفع التهابات پوستی
+خنک کننده پوست🌿
+ رفع اگزما و قرمزی پوست
+ درمان قرمزی جوش های فعال
+⭕️کاملا اورجینال🇨🇳
+😍🙂🤩</p>
+                            <div class="service-footer">
+                                <span>⏱ ۳۰ دقیقه</span>
+                                <span class="service-price">۴۵۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="sticky-mobile-bar product-card" id="stickyBar">
+        <div style="display:none;" class="price">2,500,000 تومان</div>
+        <div style="font-weight: bold;">
+            2,500,000 تومان
+            <span style="font-size: 12px; font-weight: normal; display: block; color: green;">ارسال رایگان</span>
+        </div>
+        <button class="add-cart" style="padding: 10px 30px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;">خرید فوری</button>
+    </div>
+
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>سبد خرید</h3>
+            <button class="close-cart" style="font-size:24px; background:none; border:none; cursor:pointer;">&times;</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total" style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:15px;"><span>جمع کل:</span><span>0 تومان</span></div>
+            <button class="checkout-button">ثبت سفارش</button>
+        </div>
+    </div>
+
+    <div class="booking-overlay" id="bookingOverlay"></div>
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-header">
+            <h3>انتخاب زمان نوبت</h3>
+            <p class="booking-service-name" id="bookingServiceName">نام خدمت</p>
+        </div>
+        
+        <p style="margin-bottom: 10px; font-size: 13px; color: #555;">زمان مورد نظر خود را انتخاب کنید:</p>
+        <div class="time-slots" id="timeSlotsContainer">
+            </div>
+
+        <div class="booking-actions">
+            <button class="btn-cancel" id="cancelBooking">انصراف</button>
+            <button class="btn-confirm" id="confirmBooking">تایید و افزودن به سبد</button>
+        </div>
+    </div>
+
+    <script>
+        function changeImage(element) {
+            document.getElementById('mainImg').src = element.src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        let quantity = 1;
+        function updateQty(change) {
+            quantity += change;
+            if (quantity < 1) quantity = 1;
+            document.getElementById('qtyInput').value = quantity;
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content-item");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove('active'); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add("active");
+        }
+
+        window.addEventListener('scroll', function() {
+            const mainBtn = document.getElementById('mainActionArea');
+            const stickyBar = document.getElementById('stickyBar');
+            if (window.innerWidth <= 768 && mainBtn) {
+                const rect = mainBtn.getBoundingClientRect();
+                if (rect.bottom < 0) stickyBar.classList.add('visible');
+                else stickyBar.classList.remove('visible');
+            }
+        });
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        if(mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileToggle.classList.toggle('active');
+            });
+        }
+
+        // اسلایدر خدمات
+        document.querySelectorAll('.service-slider').forEach(slider => {
+            const track = slider.querySelector('.service-track');
+            const images = track.querySelectorAll('img');
+            const dotsContainer = slider.querySelector('.service-dots');
+
+            if(images.length <= 1) return;
+
+            images.forEach((_, index) => {
+                const dot = document.createElement('span');
+                if (index === 0) dot.classList.add('active');
+                
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    track.style.transform = `translateX(-${index * 100}%)`; 
+                    dotsContainer.querySelectorAll('span').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                });
+                dotsContainer.appendChild(dot);
+            });
+        });
+
+        // =========================================
+        //  منطق سبد خرید و رزرو وقت
+        // =========================================
+        let cart = [];
+        const cartIcon = document.querySelector('.cart-icon');
+        const cartModal = document.querySelector('.cart-modal');
+        const cartOverlay = document.querySelector('.cart-overlay');
+        const closeCart = document.querySelector('.close-cart');
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const cartCountElement = document.querySelector('.cart-count');
+        const cartTotalElement = document.querySelector('.cart-total span:last-child');
+        const checkoutBtn = document.querySelector('.checkout-button');
+
+        function toggleCart(show) {
+            if (show) {
+                cartModal.classList.add('active');
+                cartOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                cartModal.classList.remove('active');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (cartIcon) cartIcon.addEventListener('click', () => toggleCart(true));
+        if (closeCart) closeCart.addEventListener('click', () => toggleCart(false));
+        if (cartOverlay) cartOverlay.addEventListener('click', () => { toggleCart(false); closeBookingModal(); });
+
+        // تبدیل اعداد فارسی به انگلیسی
+        function toEnglishDigits(str) {
+            const persianNumbers = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+            return str.replace(/[۰-۹]/g, w => persianNumbers.indexOf(w));
+        }
+
+        function parsePrice(priceString) {
+            if (!priceString) return 0;
+            // ۱. تبدیل به انگلیسی
+            let englishString = toEnglishDigits(priceString);
+            // ۲. حذف غیر اعداد
+            let cleanString = englishString.replace(/[^0-9.]/g, '');
+            return parseFloat(cleanString) || 0;
+        }
+
+        function updateCartUI() {
+            if (cartCountElement) {
+                cartCountElement.textContent = cart.length;
+                cartCountElement.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+            let total = 0;
+            cart.forEach(item => total += parsePrice(item.price));
+            if (cartTotalElement) cartTotalElement.textContent = total.toLocaleString() + ' تومان';
+            if (cartItemsContainer) {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#666;">سبد خالی است</p>';
+                } else {
+                    cart.forEach((item, index) => {
+                        cartItemsContainer.innerHTML += `
+                            <div class="cart-item">
+                                <img src="${item.image}" alt="img">
+                                <div class="cart-item-info" style="flex:1;">
+                                    <h4 style="margin:0; font-size:14px;">${item.name}</h4>
+                                    <p style="color:#666; font-size:12px; margin:5px 0;">${item.price}</p>
+                                </div>
+                                <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer; font-size:20px;">×</button>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        // افزودن محصول معمولی به سبد
+        const addCartButtons = document.querySelectorAll('.add-cart');
+        addCartButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productCard = button.closest('.product-card');
+                if (productCard) {
+                    const nameEl = productCard.querySelector('h1, h3');
+                    const priceEl = productCard.querySelector('.price');
+                    const imgEl = productCard.querySelector('img'); 
+                    
+                    let qtyToAdd = 1;
+                    const qtyInput = document.getElementById('qtyInput');
+                    if (qtyInput && button.closest('#mainActionArea')) qtyToAdd = parseInt(qtyInput.value) || 1;
+
+                    for(let i=0; i < qtyToAdd; i++) {
+                        cart.push({
+                            id: Date.now() + i,
+                            name: nameEl ? nameEl.textContent : 'محصول',
+                            price: priceEl ? priceEl.textContent.trim() : '0',
+                            image: imgEl ? imgEl.src : ''
+                        });
+                    }
+
+                    updateCartUI();
+                    const originalText = button.textContent;
+                    button.textContent = 'اضافه شد ✓';
+                    button.style.background = '#28a745';
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.style.background = button.classList.contains('btn-small') ? '#333' : '';
+                    }, 1500);
+                    toggleCart(true);
+                }
+            });
+        });
+
+        if(checkoutBtn) {
+            checkoutBtn.addEventListener('click', () => {
+                if(cart.length > 0) {
+                    alert('سفارش شما ثبت شد!');
+                    cart = [];
+                    updateCartUI();
+                    toggleCart(false);
+                } else {
+                    alert('سبد خرید خالی است');
+                }
+            });
+        }
+
+        // =========================================
+        //  منطق رزرو وقت
+        // =========================================
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingOverlay = document.getElementById('bookingOverlay');
+        const timeSlotsContainer = document.getElementById('timeSlotsContainer');
+        const confirmBookingBtn = document.getElementById('confirmBooking');
+        const cancelBookingBtn = document.getElementById('cancelBooking');
+        
+        let currentServiceData = null; // برای ذخیره اطلاعات خدمت در حال رزرو
+        let selectedTimeSlot = null; // زمان انتخاب شده
+
+        // باز کردن مودال رزرو
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                const card = btn.closest('.service-card');
+                const name = card.querySelector('h3').textContent;
+                const price = card.querySelector('.service-price').textContent;
+                // گرفتن اولین عکس
+                const img = card.querySelector('img').src; 
+
+                currentServiceData = { name, price, image: img };
+                document.getElementById('bookingServiceName').textContent = name;
+                
+                generateTimeSlots();
+                openBookingModal();
+            });
+        });
+
+        function openBookingModal() {
+            bookingModal.classList.add('active');
+            bookingOverlay.classList.add('active');
+            selectedTimeSlot = null;
+            confirmBookingBtn.disabled = true;
+            confirmBookingBtn.style.opacity = '0.5';
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.remove('active');
+            if(!cartModal.classList.contains('active')) {
+                bookingOverlay.classList.remove('active');
+            }
+        }
+
+        cancelBookingBtn.addEventListener('click', closeBookingModal);
+
+        // تولید زمان‌های پیشنهادی
+        function generateTimeSlots() {
+            timeSlotsContainer.innerHTML = '';
+            const times = [
+                'شنبه - ۱۰:۰۰ صبح',
+                'شنبه - ۱۶:۳۰ عصر',
+                'یکشنبه - ۱۱:۰۰ صبح',
+                'دوشنبه - ۱۴:۰۰ عصر'
+            ];
+
+            times.forEach(time => {
+                const div = document.createElement('div');
+                div.className = 'time-slot';
+                div.textContent = time;
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+                    div.classList.add('selected');
+                    selectedTimeSlot = time;
+                    confirmBookingBtn.disabled = false;
+                    confirmBookingBtn.style.opacity = '1';
+                });
+                timeSlotsContainer.appendChild(div);
+            });
+        }
+
+        // تایید رزرو و افزودن به سبد
+        confirmBookingBtn.addEventListener('click', () => {
+            if (currentServiceData && selectedTimeSlot) {
+                cart.push({
+                    id: Date.now(),
+                    name: `${currentServiceData.name} (${selectedTimeSlot})`,
+                    price: currentServiceData.price,
+                    image: currentServiceData.image
+                });
+
+                updateCartUI();
+                closeBookingModal();
+                setTimeout(() => toggleCart(true), 300);
+            }
+        });
+
+    </script>
+</body>
+</html>
